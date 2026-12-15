@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Piso laminado Quick-Step Smart | Pisochic Decorações</title>
-<meta name="description" content="Veja medidas, resistência, garantia e quantas caixas você precisa do piso laminado Quick-Step Smart. Pisochic Decorações, Osasco.">
+<meta name="description" content="Veja medidas, resistência, garantia e detalhes do piso laminado Quick-Step Smart. Pisochic Decorações, Osasco.">
 <meta name="theme-color" content="#0c0a08">
 <meta property="og:title" content="Piso laminado Quick-Step Smart | Pisochic Decorações">
-<meta property="og:description" content="Todas as réguas da linha Smart, com ficha técnica e cálculo de caixas.">
+<meta property="og:description" content="Todas as réguas da linha Smart, com ficha técnica completa.">
 <link rel="icon" href="assets/img/logo-pisochic.png" type="image/png">
 <link rel="preload" href="assets/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -129,18 +129,6 @@ h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.55rem,5vw,2.1rem);
 .tabua .vazio-mini{position:absolute;inset:0;background:linear-gradient(90deg,#2a2016,#1a130d)}
 .tabua[aria-pressed="true"]{opacity:1;z-index:1;box-shadow:0 0 0 2px var(--ouro-claro),0 0 0 5px rgba(201,162,75,.25),0 14px 30px -8px #000}
 .tabua[aria-pressed="true"]::after{content:"Você está vendo esta";position:absolute;right:8px;top:50%;transform:translateY(-50%);background:var(--ouro-claro);color:#1a1307;font-size:.68rem;font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap}
-
-/* calculadora */
-.calc{display:grid;gap:18px;padding:22px;border:1px solid var(--linha);border-radius:var(--raio);background:linear-gradient(180deg,var(--madeira-2),var(--madeira))}
-.campos{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-label{display:grid;gap:6px;font-size:.86rem;color:var(--areia);font-weight:600}
-input,select{width:100%;height:52px;border-radius:12px;border:1px solid var(--linha);background:#0a0806;color:var(--marfim);font:600 1.15rem var(--sans);padding:0 14px}
-select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23c9a24b' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
-.resultado{display:grid;gap:4px;padding:16px;border-radius:12px;background:rgba(201,162,75,.08);border:1px dashed var(--linha)}
-.resultado .grande{font-family:var(--serif);font-weight:600;font-size:2.2rem;line-height:1.1;color:var(--ouro-claro)}
-.resultado .detalhe{color:var(--marfim);font-size:.92rem}
-.resultado.vazio{color:var(--areia)}
-.aviso{font-size:.78rem;color:var(--areia)}
 
 /* diferenciais */
 .dif{list-style:none;display:grid;gap:12px}
@@ -267,28 +255,6 @@ dialog .fechar{position:absolute;top:calc(12px + env(safe-area-inset-top));right
       <ul class="chao" id="chao"></ul>
     </section>
 
-    <section id="calculo" aria-labelledby="t-calc">
-      <h2 id="t-calc">Quantas caixas eu preciso?</h2>
-      <p class="sub">Digite a área do ambiente e veja a quantidade de caixas do <span id="calc-nome">piso</span>.</p>
-      <div class="calc">
-        <div class="campos">
-          <label>Área do ambiente (m²)
-            <input id="area" type="number" inputmode="decimal" min="0" step="0.1" placeholder="Ex.: 18" autocomplete="off">
-          </label>
-          <label>Margem para cortes
-            <select id="perda">
-              <option value="5">5%</option>
-              <option value="10" selected>10%</option>
-              <option value="15">15%</option>
-            </select>
-          </label>
-        </div>
-        <div class="resultado vazio" id="resultado">Informe a área para ver o resultado.</div>
-        <a class="btn btn-ouro" id="wa-calc" href="#" target="_blank" rel="noopener" hidden>Enviar esse cálculo no WhatsApp</a>
-        <p class="aviso">Cada caixa traz 11 réguas e cobre 2,51 m². O cálculo é uma estimativa, a nossa equipe confirma a metragem com você.</p>
-      </div>
-    </section>
-
     <section id="por-que" aria-labelledby="t-porque">
       <h2 id="t-porque">O que está por trás do Smart</h2>
       <p class="sub">Projetado na Bélgica e produzido no Brasil pela Quick-Step.</p>
@@ -362,7 +328,6 @@ dialog .fechar{position:absolute;top:calc(12px + env(safe-area-inset-top));right
 (function(){
   var WA = "5511941053456";
   var OFICIAL = "https://www.quick-step.com.br/pt-br/pisos-laminados/smart/";
-  var SMART = {caixa:2.51, reguas:11};
 
   /* tex: 1 (suave) a 4 (marcante); poro: poro sincronizado; foto: false = foto ainda não enviada */
   var PISOS = [
@@ -382,7 +347,6 @@ dialog .fechar{position:absolute;top:calc(12px + env(safe-area-inset-top));right
   var atual = null;
 
   function wa(texto){ return "https://wa.me/"+WA+"?text="+encodeURIComponent(texto); }
-  function fmt(n){ return n.toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}); }
   function achar(h){
     var m = String(h||"").match(/(\d{3,4})/); if(!m) return null;
     var num = parseInt(m[1],10);
@@ -450,7 +414,6 @@ dialog .fechar{position:absolute;top:calc(12px + env(safe-area-inset-top));right
     aplicarImagens(p);
     montarFicha(p);
     $("site-oficial").href = OFICIAL + p.slug;
-    $("calc-nome").textContent = "piso "+p.n;
     $("barra-nome").textContent = p.n;
     $("barra-cod").textContent = "QSSM "+p.c;
     document.querySelectorAll(".tabua").forEach(function(b){
@@ -459,29 +422,11 @@ dialog .fechar{position:absolute;top:calc(12px + env(safe-area-inset-top));right
     var msg = "Olá! Vi o piso Quick-Step Smart "+p.n+" (QSSM "+p.c+") no QR code da Pisochic e gostaria de um orçamento.";
     ["wa-topo","wa-barra"].forEach(function(id){ $(id).href = wa(msg); });
     $("wa-loja").href = wa("Olá! Gostaria de falar com a Pisochic sobre pisos.");
-    calcular();
     try{ history.replaceState(null,"","#qssm"+p.c); }catch(e){}
     if(rolar){
       var top = $("destaque").getBoundingClientRect().top + window.scrollY - 76;
       window.scrollTo({top:top, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto":"smooth"});
     }
-  }
-
-  function calcular(){
-    var area = parseFloat(String($("area").value).replace(",","."));
-    var box = $("resultado"), btn = $("wa-calc");
-    if(!area || area<=0){
-      box.className="resultado vazio"; box.textContent="Informe a área para ver o resultado."; btn.hidden=true; return;
-    }
-    var perda = parseFloat($("perda").value)/100;
-    var caixas = Math.ceil(area*(1+perda)/SMART.caixa - 1e-9);
-    var total = caixas*SMART.caixa, reguas = caixas*SMART.reguas;
-    box.className="resultado";
-    box.innerHTML = '<span class="grande">'+caixas+(caixas===1?" caixa":" caixas")+'</span>'+
-      '<span class="detalhe">Cobrem '+fmt(total)+' m² e trazem '+reguas+' réguas.</span>'+
-      '<span class="detalhe">Cálculo para '+fmt(area)+' m² com '+Math.round(perda*100)+'% de margem.</span>';
-    btn.hidden=false;
-    btn.href = wa("Olá! Calculei no site da Pisochic: preciso de "+caixas+(caixas===1?" caixa":" caixas")+" ("+fmt(total)+" m²) do piso Quick-Step Smart "+atual.n+" (QSSM "+atual.c+") para "+fmt(area)+" m² com "+Math.round(perda*100)+"% de margem. Podem me passar um orçamento?");
   }
 
   /* zoom da foto */
@@ -494,8 +439,6 @@ dialog .fechar{position:absolute;top:calc(12px + env(safe-area-inset-top));right
   $("lb-x").addEventListener("click", function(){ lb.close ? lb.close() : lb.removeAttribute("open"); });
   lb.addEventListener("click", function(e){ if(e.target===lb || e.target.classList.contains("cx")) lb.close(); });
 
-  $("area").addEventListener("input", calcular);
-  $("perda").addEventListener("change", calcular);
   window.addEventListener("hashchange", function(){ var p = achar(location.hash); if(p && p!==atual) escolher(p,false); });
 
   montarChao();
