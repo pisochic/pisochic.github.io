@@ -199,6 +199,38 @@ body.menu-aberto .menu-fundo{opacity:1;pointer-events:auto}
 .menu a:hover{border-color:var(--ouro)}
 .menu a[aria-current="page"]{background:var(--ouro-claro);color:#1a1307;border-color:var(--ouro-claro)}
 .menu .sub{font-size:.8rem;color:var(--areia);margin:14px 4px 2px}
+
+/* animações */
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeOut{from{opacity:1}to{opacity:0}}
+@keyframes zoomIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes selo{0%{opacity:0;transform:translateY(-50%) scale(.6)}70%{transform:translateY(-50%) scale(1.08)}100%{opacity:1;transform:translateY(-50%) scale(1)}}
+@keyframes brilho{0%{box-shadow:0 0 0 2px var(--ouro-claro),0 0 0 0 rgba(236,214,148,.55)}100%{box-shadow:0 0 0 2px var(--ouro-claro),0 0 0 14px rgba(236,214,148,0)}}
+.topo{animation:fadeIn .6s ease both}
+.info,.foto{transition:opacity .17s ease,transform .17s ease}
+.info.sai{opacity:0;transform:translateY(6px)}
+.ent{animation:entra .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0ms)}
+.carga .foto{animation:entra .7s cubic-bezier(.2,.7,.2,1) both}
+.carga .info{animation:entra .7s cubic-bezier(.2,.7,.2,1) .12s both}
+.js-anim .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.js-anim .rv.vis{opacity:1;transform:none}
+.tabua:hover{transform:translateX(4px)}
+.tabua:active{transform:scale(.99)}
+.tabua[aria-pressed="true"]{transform:scale(1.012);animation:brilho .7s ease-out}
+.tabua[aria-pressed="true"]::after{animation:selo .45s cubic-bezier(.2,.8,.3,1.2) both}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn:active{transform:scale(.97)}
+details[open] p{animation:entra .35s ease both}
+dialog[open]{animation:fadeIn .25s ease}
+dialog[open]::backdrop{animation:fadeIn .25s ease}
+dialog[open] img{animation:zoomIn .32s cubic-bezier(.2,.7,.2,1)}
+dialog.fechando{animation:fadeOut .18s ease both}
+dialog.fechando::backdrop{animation:fadeOut .18s ease both}
+.menu a{opacity:0;transform:translateX(-14px);transition:opacity .3s ease,transform .3s ease,border-color .2s}
+.menu-aberto .menu a{opacity:1;transform:none;transition-delay:calc(var(--i,0)*45ms + 120ms)}
+.selos li,.dif li{transition:transform .2s ease}
+.dif li:hover{transform:translateY(-3px)}
 </style>
 </head>
 <body>
@@ -429,7 +461,22 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
 
   function escolher(p, rolar){
     if(!p) p = PISOS[0];
-    atual = p;
+    var antes = atual; atual = p;
+    document.querySelectorAll(".tabua").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-c")===p.c ? "true":"false");
+    });
+    clearTimeout(tmr);
+    if(ANIM && antes && antes!==p){
+      var inf = document.querySelector(".info"); inf.classList.add("sai");
+      tmr = setTimeout(function(){ aplicar(p, rolar); inf.classList.remove("sai"); animaTroca(); }, 170);
+      if(rolar){ rolarAte(); }
+    } else { aplicar(p, rolar); if(rolar) rolarAte(); }
+  }
+  function rolarAte(){
+    var top = $("destaque").getBoundingClientRect().top + window.scrollY - 76;
+    window.scrollTo({top:top, behavior: ANIM ? "smooth":"auto"});
+  }
+  function aplicar(p, rolar){
     $("nome").textContent = p.n;
     $("codigo").textContent = SIGLA+" "+p.c;
     document.title = p.n+" ("+SIGLA+" "+p.c+"), Quick-Step "+LINHA+" | Pisochic";
@@ -445,10 +492,6 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
     ["wa-topo","wa-barra"].forEach(function(id){ $(id).href = wa(msg); });
     $("wa-loja").href = wa("Olá! Gostaria de falar com a Pisochic sobre pisos.");
     try{ history.replaceState(null,"","#"+HASH+p.c); }catch(e){}
-    if(rolar){
-      var top = $("destaque").getBoundingClientRect().top + window.scrollY - 76;
-      window.scrollTo({top:top, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto":"smooth"});
-    }
   }
 
   /* zoom da foto */
@@ -458,12 +501,38 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
     $("lb-img").src = "assets/img/amostra-"+atual.c+".jpg"; $("lb-img").alt = $("amostra").alt;
     if(lb.showModal) lb.showModal(); else lb.setAttribute("open","");
   });
-  $("lb-x").addEventListener("click", function(){ lb.close ? lb.close() : lb.removeAttribute("open"); });
+  function fechaLb(){ if(!lb.close){ lb.removeAttribute("open"); return; } if(!ANIM){ lb.close(); return; } lb.classList.add("fechando"); setTimeout(function(){ lb.close(); lb.classList.remove("fechando"); },180); }
+  $("lb-x").addEventListener("click", fechaLb);
   lb.addEventListener("click", function(e){ if(e.target===lb || e.target.classList.contains("cx")) lb.close(); });
 
   window.addEventListener("hashchange", function(){ var p = achar(location.hash); if(p && p!==atual) escolher(p,false); });
 
+
+  /* animações */
+  var ANIM = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var primeira = true, tmr = null;
+  function reanima(el, d){ if(!el) return; el.classList.remove("ent"); void el.offsetWidth; el.style.setProperty("--d",(d||0)+"ms"); el.classList.add("ent"); }
+  function animaTroca(){
+    if(!ANIM) return;
+    reanima($("nome"),0); reanima($("codigo"),60); reanima(document.querySelector(".regua-box"),110);
+    reanima($("barra-nome"),0);
+    document.querySelectorAll("#ficha>div").forEach(function(d,i){ reanima(d, 160+i*70); });
+  }
+  (function(){
+    if(!ANIM) return;
+    document.documentElement.classList.add("js-anim");
+    document.body.classList.add("carga");
+    document.querySelectorAll(".menu a").forEach(function(a,i){ a.style.setProperty("--i",i); });
+    if(!("IntersectionObserver" in window)){ document.documentElement.classList.remove("js-anim"); return; }
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("vis"); io.unobserve(e.target); } }); },{threshold:.08,rootMargin:"0px 0px -6% 0px"});
+    window.__io = io;
+    var alvos = document.querySelectorAll("main section, main .dif li, footer, .lojas, .bloco");
+    alvos.forEach(function(el){ if(el.closest("#destaque")) return; el.classList.add("rv"); io.observe(el); });
+    document.querySelectorAll(".dif li").forEach(function(li,i){ li.style.setProperty("--d",(i*90)+"ms"); });
+  })();
+
   montarChao();
+  if(window.__io){ document.querySelectorAll("#chao>li").forEach(function(li,i){ li.classList.add("rv"); li.style.setProperty("--d",(i*70)+"ms"); window.__io.observe(li); }); }
   escolher(achar(location.hash) || PISOS[0], false);
 })();
 </script>
