@@ -184,12 +184,27 @@ dialog .fechar{position:absolute;top:calc(12px + env(safe-area-inset-top));right
   .loja-grid{grid-template-columns:1.2fr 1fr;gap:48px}
   .tabua .rot b{font-size:.92rem}
 }
+
+.menu-btn{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--linha);display:grid;place-content:center;gap:5px;margin-right:10px}
+.menu-btn i{display:block;width:20px;height:2px;background:var(--ouro-claro);border-radius:2px}
+.menu-fundo{position:fixed;inset:0;background:rgba(0,0,0,.62);opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}
+.menu{position:fixed;top:0;bottom:0;left:0;width:min(82vw,320px);background:var(--madeira);border-right:1px solid var(--linha);transform:translateX(-102%);transition:transform .28s;z-index:61;padding:20px 18px;display:flex;flex-direction:column;gap:6px;overflow-y:auto}
+body.menu-aberto .menu{transform:none}
+body.menu-aberto .menu-fundo{opacity:1;pointer-events:auto}
+.menu-topo{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.menu-topo strong{font-family:var(--serif);font-size:1.2rem;color:var(--ouro-claro)}
+.menu-fechar{width:40px;height:40px;border-radius:10px;border:1px solid var(--linha);font-size:1.4rem;line-height:1}
+.menu a{display:block;padding:14px 14px;border-radius:12px;text-decoration:none;font-weight:600;border:1px solid var(--linha-fraca)}
+.menu a:hover{border-color:var(--ouro)}
+.menu a[aria-current="page"]{background:var(--ouro-claro);color:#1a1307;border-color:var(--ouro-claro)}
+.menu .sub{font-size:.8rem;color:var(--areia);margin:14px 4px 2px}
 </style>
 </head>
 <body>
 
 <header class="topo">
   <div class="wrap">
+    <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
     <a class="marca" href="#" aria-label="Pisochic Decorações">
       <img src="../assets/img/logo-pisochic.png" alt="" width="44" height="44">
       <span>Pisochic<small>Decorações</small></span>
@@ -197,6 +212,21 @@ dialog .fechar{position:absolute;top:calc(12px + env(safe-area-inset-top));right
     <img class="qs-logo" src="../assets/img/logo-quickstep.png" alt="Quick-Step Floor Designers" height="30">
   </div>
 </header>
+<div class="menu-fundo" id="menu-fundo"></div>
+<nav class="menu" id="menu" aria-label="Menu" aria-hidden="true">
+  <div class="menu-topo"><strong>Catálogo</strong><button class="menu-fechar" type="button" aria-label="Fechar menu">&times;</button></div>
+  <a href="../">Início</a>
+  <div class="sub">Linhas Quick-Step</div>
+  <a href="../quickstep-smart/" aria-current="page">Quick-Step Smart</a><a href="../quickstep-premiere/">Quick-Step Premiere+</a><a href="../quickstep-eligna/">Quick-Step Eligna Wide</a>
+</nav>
+<script>
+(function(){var b=document.body,bt=document.querySelector('.menu-btn'),m=document.getElementById('menu');
+function set(o){b.classList.toggle('menu-aberto',o);bt.setAttribute('aria-expanded',o);m.setAttribute('aria-hidden',!o)}
+bt.addEventListener('click',function(){set(true)});
+document.getElementById('menu-fundo').addEventListener('click',function(){set(false)});
+m.querySelector('.menu-fechar').addEventListener('click',function(){set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();
+</script>
 
 <main>
   <div class="wrap">
