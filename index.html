@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pisochic Decorações | Catálogo digital de pisos</title>
 <meta name="theme-color" content="#0c0a08">
-<link rel="icon" href="quickstep-smart/assets/img/logo-pisochic.png" type="image/png">
+<link rel="icon" href="assets/img/logo-pisochic.png" type="image/png">
 <style>
-@font-face{font-family:"Playfair Display";src:url("quickstep-smart/assets/fonts/playfair-display-latin-wght-normal.woff2") format("woff2");font-weight:400 900;font-display:swap}
-@font-face{font-family:"Manrope";src:url("quickstep-smart/assets/fonts/manrope-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url("assets/fonts/playfair-display-latin-wght-normal.woff2") format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Manrope";src:url("assets/fonts/manrope-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0}
 body{min-height:100vh;display:grid;place-items:center;padding:28px 20px;background:#0c0a08 radial-gradient(900px 480px at 50% -80px,rgba(201,162,75,.16),transparent 70%);color:#f2ead9;font-family:"Manrope",system-ui,sans-serif;text-align:center}
 main{max-width:460px}
@@ -16,15 +16,19 @@ img{width:132px;height:132px;margin:0 auto 22px}
 h1{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:2rem;line-height:1.15;margin-bottom:10px}
 p{color:#a89f8b;margin-bottom:26px}
 a{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:99px;background:linear-gradient(180deg,#efdb9d,#c9a24b 60%,#b8913a);color:#1a1307;font-weight:700;text-decoration:none}
+.linhas{display:flex;flex-direction:column;gap:12px;align-items:center}
 a:focus-visible{outline:2px solid #ecd694;outline-offset:3px}
 </style>
 </head>
 <body>
 <main>
-  <img src="quickstep-smart/assets/img/logo-pisochic.png" alt="Pisochic Decorações">
+  <img src="assets/img/logo-pisochic.png" alt="Pisochic Decorações">
   <h1>Catálogo digital de pisos</h1>
-  <p>Escaneie o QR code do piso na loja ou veja a linha que já está disponível.</p>
-  <a href="quickstep-smart/">Quick-Step Smart</a>
+  <p>Escaneie o QR code do piso na loja ou escolha uma linha abaixo.</p>
+  <div class="linhas">
+    <a href="quickstep-smart/">Quick-Step Smart</a>
+    <a href="quickstep-premiere/">Quick-Step Premiere+</a>
+  </div>
 </main>
 </body>
 </html>
