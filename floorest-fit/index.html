@@ -231,6 +231,25 @@ dialog.fechando::backdrop{animation:fadeOut .18s ease both}
 .menu-aberto .menu a{opacity:1;transform:none;transition-delay:calc(var(--i,0)*45ms + 120ms)}
 .selos li,.dif li{transition:transform .2s ease}
 .dif li:hover{transform:translateY(-3px)}
+
+/* movimento ao rolar */
+.prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:70;background:linear-gradient(90deg,var(--ouro),var(--ouro-claro));transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.topo .wrap{transition:height .3s ease}
+.topo .marca img{transition:width .3s ease,height .3s ease}
+.topo.mini .wrap{height:50px}
+.topo.mini .marca img{width:34px;height:34px}
+.topo{transition:box-shadow .3s ease,background .3s ease}
+.topo.mini{box-shadow:0 8px 24px -12px rgba(0,0,0,.8)}
+.foto-btn img{will-change:transform}
+.tabua img{will-change:transform;transform:scale(1.07)}
+.js-anim #chao>li.rv{transform:translateX(-46px)}
+.js-anim #chao>li.rv:nth-child(even){transform:translateX(46px)}
+.js-anim #chao>li.rv.vis{transform:none}
+.js-anim section>.wrap>h2,.js-anim section h2{opacity:0;transform:translateX(-24px);transition:opacity .7s ease .15s,transform .7s cubic-bezier(.2,.7,.2,1) .15s}
+.js-anim .vis h2{opacity:1;transform:none}
+.js-anim .rv:not(.vis) .ficha>div{opacity:0;transform:scale(.92)}
+.ficha>div{transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--k,0)*90ms + 200ms)}
+.ficha>div:nth-child(1){--k:0}.ficha>div:nth-child(2){--k:1}.ficha>div:nth-child(3){--k:2}.ficha>div:nth-child(4){--k:3}.ficha>div:nth-child(5){--k:4}.ficha>div:nth-child(6){--k:5}.ficha>div:nth-child(7){--k:6}
 </style>
 </head>
 <body>
@@ -524,9 +543,35 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
     document.querySelectorAll(".dif li").forEach(function(li,i){ li.style.setProperty("--d",(i*90)+"ms"); });
   })();
 
+  /* movimento ligado à rolagem */
+  (function(){
+    if(!ANIM) return;
+    var barra = document.createElement("div"); barra.className="prog"; barra.setAttribute("aria-hidden","true"); document.body.appendChild(barra);
+    var topo = document.querySelector(".topo"), fotoImg = $("amostra"), pend = false;
+    function frame(){
+      pend = false;
+      var y = window.scrollY, H = document.documentElement.scrollHeight - window.innerHeight, vh = window.innerHeight;
+      barra.style.transform = "scaleX("+(H>0?Math.min(1,y/H):0)+")";
+      topo.classList.toggle("mini", y>60);
+      if(y < vh*1.4 && fotoImg){ fotoImg.style.transform = "translate3d(0,"+(y*0.10).toFixed(1)+"px,0) scale("+(1.08+Math.min(y,600)/6000).toFixed(3)+")"; }
+      var imgs = document.querySelectorAll(".tabua img");
+      for(var i=0;i<imgs.length;i++){
+        var r = imgs[i].parentNode.getBoundingClientRect();
+        if(r.bottom<-50 || r.top>vh+50) continue;
+        var d = ((r.top + r.height/2) - vh/2) / vh;
+        imgs[i].style.transform = "translate3d("+(d*-26).toFixed(1)+"px,0,0) scale(1.07)";
+      }
+    }
+    function pede(){ if(!pend){ pend = true; requestAnimationFrame(frame); } }
+    window.addEventListener("scroll", pede, {passive:true});
+    window.addEventListener("resize", pede);
+    frame();
+  })();
+
   montarChao();
   if(window.__io){ document.querySelectorAll("#chao>li").forEach(function(li,i){ li.classList.add("rv"); li.style.setProperty("--d",(i*70)+"ms"); window.__io.observe(li); }); }
   escolher(achar(location.hash) || PISOS[0], false);
+  window.dispatchEvent(new Event("scroll"));
 })();
 </script>
 </body>
