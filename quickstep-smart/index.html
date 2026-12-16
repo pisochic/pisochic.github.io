@@ -8,13 +8,13 @@
 <meta name="theme-color" content="#0c0a08">
 <meta property="og:title" content="Piso laminado Quick-Step Smart | Pisochic Decorações">
 <meta property="og:description" content="Todas as réguas da linha Smart, com ficha técnica completa.">
-<link rel="icon" href="assets/img/logo-pisochic.png" type="image/png">
-<link rel="preload" href="assets/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../assets/img/logo-pisochic.png" type="image/png">
+<link rel="preload" href="../assets/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Playfair Display";src:url("assets/fonts/playfair-display-latin-wght-normal.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
-@font-face{font-family:"Playfair Display";src:url("assets/fonts/playfair-display-latin-wght-italic.woff2") format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
-@font-face{font-family:"Manrope";src:url("assets/fonts/manrope-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url("../assets/fonts/playfair-display-latin-wght-normal.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url("../assets/fonts/playfair-display-latin-wght-italic.woff2") format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Manrope";src:url("../assets/fonts/manrope-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
 
 :root{
   --ebano:#0c0a08;
@@ -191,10 +191,10 @@ dialog .fechar{position:absolute;top:calc(12px + env(safe-area-inset-top));right
 <header class="topo">
   <div class="wrap">
     <a class="marca" href="#" aria-label="Pisochic Decorações">
-      <img src="assets/img/logo-pisochic.png" alt="" width="44" height="44">
+      <img src="../assets/img/logo-pisochic.png" alt="" width="44" height="44">
       <span>Pisochic<small>Decorações</small></span>
     </a>
-    <img class="qs-logo" src="assets/img/logo-quickstep.png" alt="Quick-Step Floor Designers" height="30">
+    <img class="qs-logo" src="../assets/img/logo-quickstep.png" alt="Quick-Step Floor Designers" height="30">
   </div>
 </header>
 
@@ -330,18 +330,8 @@ dialog .fechar{position:absolute;top:calc(12px + env(safe-area-inset-top));right
   var OFICIAL = "https://www.quick-step.com.br/pt-br/pisos-laminados/smart/";
 
   /* tex: 1 (suave) a 4 (marcante); poro: poro sincronizado; foto: false = foto ainda não enviada */
-  var PISOS = [
-    {c:"5795", n:"Carvalho Neblina Cinza", tex:1, poro:true,  foto:true,  slug:"qssm5795_carvalho-neblina-cinza"},
-    {c:"5001", n:"Pátina Cottage",         tex:1, poro:false, foto:true,  slug:"qssm5001_patina-cottage"},
-    {c:"5799", n:"Carvalho Congelado Bege",tex:1, poro:true,  foto:true,  slug:"qssm5799_carvalho-congelado-bege"},
-    {c:"1656", n:"Carvalho Natural Havana com Marcas de Serra", tex:2, poro:false, foto:true, slug:"qssm1656_carvalho-natural-havana-com-marcas-de-serra"},
-    {c:"2676", n:"Carvalho Vanilla",       tex:1, poro:false, foto:true,  slug:"qssm2676_carvalho-vanilla"},
-    {c:"5794", n:"Carvalho Biscoito Marrom",tex:1,poro:true,  foto:true,  slug:"qssm5794_carvalho-biscoito-marrom"},
-    {c:"0314", n:"Novo Carvalho Everest",  tex:2, poro:false, foto:true,  slug:"qssm314_novo-carvalho-everest"},
-    {c:"1487", n:"Carvalho Natural Midnight",tex:2,poro:false,foto:true,  slug:"qssm1487_carvalho-natural-midnight"},
-    {c:"1292", n:"Carvalho Natural Envernizado",tex:1,poro:true,foto:true, slug:"qssm1292_carvalho-natural-envernizado"},
-    {c:"8819", n:"Jatobá Caramelo",        tex:0, poro:false, foto:false, slug:"qssm8819_jatoba-caramelo"}
-  ];
+  var PISOS = [{"c": "5795", "n": "Carvalho Neblina Cinza", "tex": 1, "poro": true, "foto": true, "slug": "qssm5795_carvalho-neblina-cinza"}, {"c": "5001", "n": "Pátina Cottage", "tex": 1, "poro": false, "foto": true, "slug": "qssm5001_patina-cottage"}, {"c": "5799", "n": "Carvalho Congelado Bege", "tex": 1, "poro": true, "foto": true, "slug": "qssm5799_carvalho-congelado-bege"}, {"c": "1656", "n": "Carvalho Natural Havana com Marcas de Serra", "tex": 2, "poro": false, "foto": true, "slug": "qssm1656_carvalho-natural-havana-com-marcas-de-serra"}, {"c": "2676", "n": "Carvalho Vanilla", "tex": 1, "poro": false, "foto": true, "slug": "qssm2676_carvalho-vanilla"}, {"c": "5794", "n": "Carvalho Biscoito Marrom", "tex": 1, "poro": true, "foto": true, "slug": "qssm5794_carvalho-biscoito-marrom"}, {"c": "0314", "n": "Novo Carvalho Everest", "tex": 2, "poro": false, "foto": true, "slug": "qssm314_novo-carvalho-everest"}, {"c": "1487", "n": "Carvalho Natural Midnight", "tex": 2, "poro": false, "foto": true, "slug": "qssm1487_carvalho-natural-midnight"}, {"c": "1292", "n": "Carvalho Natural Envernizado", "tex": 1, "poro": true, "foto": true, "slug": "qssm1292_carvalho-natural-envernizado"}, {"c": "8819", "n": "Jatobá Caramelo", "tex": 0, "poro": false, "foto": false, "slug": "qssm8819_jatoba-caramelo"}];
+  var SIGLA = "QSSM", HASH = "qssm", LINHA = "Smart", NH = 143;
 
   var $ = function(id){return document.getElementById(id)};
   var atual = null;
@@ -368,7 +358,7 @@ dialog .fechar{position:absolute;top:calc(12px + env(safe-area-inset-top));right
     h += '<div><dt>Classe de uso</dt><dd>AC4<small>Residencial e comercial de tráfego médio.</small></dd></div>';
     h += '<div class="largo"><dt>Medidas da régua</dt><dd>1200 × 190 × 7 mm<small>Chanfro 0V (bordas retas).</small></dd></div>';
     if(p.tex>0){
-      h += '<div class="largo"><dt>Textura</dt><dd>'+(p.tex<=1?"Suave":"Média")+pontos(p.tex)+'<small>'+(p.poro?"Poro sincronizado: a textura acompanha o desenho da madeira.":"Estrutura estampada.")+'</small></dd></div>';
+      h += '<div class="largo"><dt>Textura</dt><dd>'+(p.tex<=1?"Suave":(p.tex==2?"Média":"Marcante"))+pontos(p.tex)+'<small>'+(p.poro?"Poro sincronizado: a textura acompanha o desenho da madeira.":"Estrutura estampada.")+'</small></dd></div>';
     }
     h += '<div class="largo"'+(p.tex>0?'':' style="grid-column:1/-1"')+'><dt>Instalação</dt><dd>Uniclic<small>Encaixe click, sem cola. Dá para reinstalar o piso até 3 vezes.</small></dd></div>';
     $("ficha").innerHTML = h;
@@ -377,9 +367,9 @@ dialog .fechar{position:absolute;top:calc(12px + env(safe-area-inset-top));right
   function montarChao(){
     var h = "";
     PISOS.forEach(function(p){
-      h += '<li><button class="tabua" type="button" data-c="'+p.c+'" aria-pressed="false" aria-label="'+p.n+', QSSM '+p.c+'">';
-      h += p.foto ? '<img src="assets/img/regua-'+p.c+'-sm.jpg" alt="" loading="lazy" width="900" height="143">' : '<div class="vazio-mini"></div>';
-      h += '<span class="rot"><b>'+p.n+'</b><span>QSSM '+p.c+'</span></span></button></li>';
+      h += '<li><button class="tabua" type="button" data-c="'+p.c+'" aria-pressed="false" aria-label="'+p.n+', '+SIGLA+' '+p.c+'">';
+      h += p.foto ? '<img src="assets/img/regua-'+p.c+'-sm.jpg" alt="" loading="lazy" width="900" height="'+NH+'">' : '<div class="vazio-mini"></div>';
+      h += '<span class="rot"><b>'+p.n+'</b><span>'+SIGLA+' '+p.c+'</span></span></button></li>';
     });
     $("chao").innerHTML = h;
     $("chao").addEventListener("click", function(e){
@@ -396,7 +386,7 @@ dialog .fechar{position:absolute;top:calc(12px + env(safe-area-inset-top));right
       btn.classList.add("troca");
       var img = new Image();
       img.onload = function(){
-        $("amostra").src = img.src; $("amostra").alt = "Amostra do piso "+p.n+" (QSSM "+p.c+")";
+        $("amostra").src = img.src; $("amostra").alt = "Amostra do piso "+p.n+" ("+SIGLA+" "+p.c+")";
         btn.classList.remove("troca");
       };
       img.src = "assets/img/amostra-"+p.c+".jpg";
@@ -409,20 +399,20 @@ dialog .fechar{position:absolute;top:calc(12px + env(safe-area-inset-top));right
     if(!p) p = PISOS[0];
     atual = p;
     $("nome").textContent = p.n;
-    $("codigo").textContent = "QSSM "+p.c;
-    document.title = p.n+" (QSSM "+p.c+"), Quick-Step Smart | Pisochic";
+    $("codigo").textContent = SIGLA+" "+p.c;
+    document.title = p.n+" ("+SIGLA+" "+p.c+"), Quick-Step "+LINHA+" | Pisochic";
     aplicarImagens(p);
     montarFicha(p);
     $("site-oficial").href = OFICIAL + p.slug;
     $("barra-nome").textContent = p.n;
-    $("barra-cod").textContent = "QSSM "+p.c;
+    $("barra-cod").textContent = SIGLA+" "+p.c;
     document.querySelectorAll(".tabua").forEach(function(b){
       b.setAttribute("aria-pressed", b.getAttribute("data-c")===p.c ? "true":"false");
     });
-    var msg = "Olá! Vi o piso Quick-Step Smart "+p.n+" (QSSM "+p.c+") no QR code da Pisochic e gostaria de um orçamento.";
+    var msg = "Olá! Vi o piso Quick-Step "+LINHA+" "+p.n+" ("+SIGLA+" "+p.c+") no QR code da Pisochic e gostaria de um orçamento.";
     ["wa-topo","wa-barra"].forEach(function(id){ $(id).href = wa(msg); });
     $("wa-loja").href = wa("Olá! Gostaria de falar com a Pisochic sobre pisos.");
-    try{ history.replaceState(null,"","#qssm"+p.c); }catch(e){}
+    try{ history.replaceState(null,"","#"+HASH+p.c); }catch(e){}
     if(rolar){
       var top = $("destaque").getBoundingClientRect().top + window.scrollY - 76;
       window.scrollTo({top:top, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto":"smooth"});
