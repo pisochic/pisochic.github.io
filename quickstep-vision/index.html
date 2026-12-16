@@ -75,8 +75,8 @@ h1{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,7.4vw,3.35rem);
 .regua-box{margin:6px 0 20px}
 .cota-h{display:flex;align-items:center;gap:10px;color:var(--areia);font-size:.8rem;margin-bottom:7px;padding-right:30px}
 .cota-h::before,.cota-h::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--linha) 20%,var(--linha) 80%,transparent)}
-.regua-linha{display:grid;grid-template-columns:1fr 24px;gap:8px;align-items:stretch}
-.regua{aspect-ratio:1800/215;border-radius:4px;overflow:hidden;background:var(--madeira-2);position:relative;
+.regua-linha{display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:8px;align-items:stretch}
+.regua{width:100%;align-self:start;aspect-ratio:1800/215;border-radius:4px;overflow:hidden;background:var(--madeira-2);position:relative;
   box-shadow:0 0 0 1px rgba(0,0,0,.6),0 10px 24px -10px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.08)}
 .regua img{width:100%;height:100%;object-fit:cover}
 .regua .vazio{display:none;position:absolute;inset:0;place-content:center;text-align:center;font-size:.8rem;color:var(--areia);background:linear-gradient(90deg,#2a2016,#1a130d)}
@@ -217,7 +217,7 @@ body.menu-aberto .menu-fundo{opacity:1;pointer-events:auto}
   <div class="menu-topo"><strong>Catálogo</strong><button class="menu-fechar" type="button" aria-label="Fechar menu">&times;</button></div>
   <a href="../">Início</a>
   <div class="sub">Linhas Quick-Step</div>
-  <a href="../quickstep-smart/">Quick-Step Smart</a><a href="../quickstep-premiere/">Quick-Step Premiere+</a><a href="../quickstep-eligna/">Quick-Step Eligna Wide</a><a href="../quickstep-vision/" aria-current="page">Quick-Step Vision</a><a href="../quickstep-nesto/">Quick-Step Nesto</a>
+  <a href="../quickstep-smart/">Quick-Step Smart</a><a href="../quickstep-premiere/">Quick-Step Premiere+</a><a href="../quickstep-eligna/">Quick-Step Eligna Wide</a><a href="../quickstep-vision/" aria-current="page">Quick-Step Vision</a><a href="../quickstep-nesto/">Quick-Step Nesto</a><a href="../quickstep-impressive/">Quick-Step Impressive</a>
 </nav>
 <script>
 (function(){var b=document.body,bt=document.querySelector('.menu-btn'),m=document.getElementById('menu');
