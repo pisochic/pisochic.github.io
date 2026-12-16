@@ -50,6 +50,7 @@ a{color:inherit}
 .marca span{font-family:var(--serif);font-size:1.05rem;font-weight:600;letter-spacing:.01em;line-height:1.1}
 .marca small{display:block;font-family:var(--sans);font-size:.7rem;font-weight:500;color:var(--areia);letter-spacing:.02em}
 .qs-logo{height:30px;width:auto;opacity:.95}
+.qs-logo.sobre-branco{background:#fff;border-radius:6px;padding:3px 7px;opacity:1}
 
 /* destaque */
 .destaque{padding:26px 0 8px;display:grid;gap:22px}
@@ -209,15 +210,15 @@ body.menu-aberto .menu-fundo{opacity:1;pointer-events:auto}
       <img src="../assets/img/logo-pisochic.png" alt="" width="44" height="44">
       <span>Pisochic<small>Decorações</small></span>
     </a>
-    <img class="qs-logo" src="../assets/img/logo-quickstep.png" alt="Quick-Step Floor Designers" height="30">
+    <img class="qs-logo " src="../assets/img/logo-quickstep.png" alt="Quick-Step Floor Designers" height="30">
   </div>
 </header>
 <div class="menu-fundo" id="menu-fundo"></div>
 <nav class="menu" id="menu" aria-label="Menu" aria-hidden="true">
   <div class="menu-topo"><strong>Catálogo</strong><button class="menu-fechar" type="button" aria-label="Fechar menu">&times;</button></div>
   <a href="../">Início</a>
-  <div class="sub">Linhas Quick-Step</div>
-  <a href="../quickstep-smart/" aria-current="page">Quick-Step Smart</a><a href="../quickstep-premiere/">Quick-Step Premiere+</a><a href="../quickstep-eligna/">Quick-Step Eligna Wide</a><a href="../quickstep-vision/">Quick-Step Vision</a><a href="../quickstep-nesto/">Quick-Step Nesto</a><a href="../quickstep-impressive/">Quick-Step Impressive</a>
+  <div class="sub">Linhas de laminados</div>
+  <a href="../quickstep-smart/" aria-current="page">Quick-Step Smart</a><a href="../quickstep-premiere/">Quick-Step Premiere+</a><a href="../quickstep-eligna/">Quick-Step Eligna Wide</a><a href="../quickstep-vision/">Quick-Step Vision</a><a href="../quickstep-nesto/">Quick-Step Nesto</a><a href="../quickstep-impressive/">Quick-Step Impressive</a><a href="../floorest-fit/">Floorest Fit</a>
 </nav>
 <script>
 (function(){var b=document.body,bt=document.querySelector('.menu-btn'),m=document.getElementById('menu');
@@ -387,6 +388,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
     h += '<div><dt>Na caixa</dt><dd>2,51 m²<small>11 réguas por caixa</small></dd></div>';
     h += '<div><dt>Classe de uso</dt><dd>AC4<small>Residencial e comercial de tráfego médio.</small></dd></div>';
     h += '<div class="largo"><dt>Medidas da régua</dt><dd>1200 × 190 × 7 mm<small>Chanfro 0V (bordas retas).</small></dd></div>';
+
     if(p.tex>0){
       h += '<div class="largo"><dt>Textura</dt><dd>'+(p.tex<=1?"Suave":(p.tex==2?"Média":"Marcante"))+pontos(p.tex)+'<small>'+(p.poro?"Poro sincronizado: a textura acompanha o desenho da madeira.":"Estrutura estampada.")+'</small></dd></div>';
     }
@@ -433,7 +435,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
     document.title = p.n+" ("+SIGLA+" "+p.c+"), Quick-Step "+LINHA+" | Pisochic";
     aplicarImagens(p);
     montarFicha(p);
-    $("site-oficial").href = OFICIAL + p.slug;
+    if($("site-oficial")) $("site-oficial").href = OFICIAL + p.slug;
     $("barra-nome").textContent = p.n;
     $("barra-cod").textContent = SIGLA+" "+p.c;
     document.querySelectorAll(".tabua").forEach(function(b){
