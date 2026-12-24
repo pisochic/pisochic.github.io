@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Piso laminado Durafloor Studio | Pisochic Decorações</title>
+<meta name="description" content="Veja medidas, resistência, garantia e detalhes do piso laminado Durafloor Studio. Pisochic Decorações, Osasco.">
+<meta name="theme-color" content="#0c0a08">
+<meta property="og:title" content="Piso laminado Durafloor Studio | Pisochic Decorações">
+<meta property="og:description" content="Todas as réguas da linha Studio, com ficha técnica completa.">
+<link rel="icon" href="../assets/img/logo-pisochic.png" type="image/png">
+<link rel="preload" href="../assets/fonts/playfair-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Playfair Display";src:url("../assets/fonts/playfair-display-latin-wght-normal.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url("../assets/fonts/playfair-display-latin-wght-italic.woff2") format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Manrope";src:url("../assets/fonts/manrope-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+
+:root{
+  --ebano:#0c0a08;
+  --madeira:#16120e;
+  --madeira-2:#1e1812;
+  --ouro:#c9a24b;
+  --ouro-claro:#ecd694;
+  --marfim:#f2ead9;
+  --areia:#a89f8b;
+  --linha:rgba(201,162,75,.28);
+  --linha-fraca:rgba(242,234,217,.10);
+  --raio:14px;
+  --wa:#25d366;
+  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--ebano);color:var(--marfim);font-family:var(--sans);font-size:16px;line-height:1.55;padding-bottom:84px;
+  background-image:radial-gradient(1200px 520px at 50% -120px,rgba(201,162,75,.13),transparent 70%)}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ouro-claro);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1080px,100% - 32px);margin-inline:auto}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:30;background:rgba(12,10,8,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none}
+.marca img{width:44px;height:44px}
+.marca span{font-family:var(--serif);font-size:1.05rem;font-weight:600;letter-spacing:.01em;line-height:1.1}
+.marca small{display:block;font-family:var(--sans);font-size:.7rem;font-weight:500;color:var(--areia);letter-spacing:.02em}
+.qs-logo{height:30px;width:auto;opacity:.95}
+.qs-logo.arredondado{border-radius:6px;opacity:1}
+.qs-logo.sobre-branco{background:#fff;border-radius:6px;padding:3px 7px;opacity:1}
+
+/* destaque */
+.destaque{padding:26px 0 8px;display:grid;gap:22px}
+.foto{position:relative}
+.foto-btn{display:block;width:100%;border-radius:var(--raio);overflow:hidden;position:relative;aspect-ratio:4/3;background:var(--madeira-2);
+  box-shadow:0 0 0 1px var(--linha),0 22px 50px -18px rgba(0,0,0,.8)}
+.foto-btn::after{content:"";position:absolute;inset:8px;border:1px solid rgba(236,214,148,.55);border-radius:9px;pointer-events:none}
+.foto-btn img{width:100%;height:100%;object-fit:cover;transition:opacity .28s ease}
+.foto-btn.troca img{opacity:0}
+.zoom-dica{position:absolute;right:16px;bottom:16px;z-index:2;background:rgba(12,10,8,.72);border:1px solid var(--linha);border-radius:99px;padding:6px 12px;font-size:.78rem;color:var(--marfim);display:flex;gap:6px;align-items:center}
+.zoom-dica svg{width:14px;height:14px}
+.sem-foto{display:none;position:absolute;inset:0;z-index:1;place-content:center;gap:8px;text-align:center;padding:24px;color:var(--areia);font-size:.92rem;
+  background:linear-gradient(160deg,#2a2016,#16100b)}
+.sem-foto svg{width:34px;height:34px;margin:0 auto;color:var(--ouro)}
+.pendente .sem-foto{display:grid}
+.pendente .foto-btn img,.pendente .zoom-dica{display:none}
+
+.info .linha-nome{color:var(--ouro-claro);font-size:.95rem;font-weight:600;letter-spacing:.01em}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,7.4vw,3.35rem);line-height:1.08;margin:6px 0 4px;text-wrap:balance}
+.codigo{font-family:var(--serif);font-style:italic;font-size:1.2rem;color:var(--ouro);margin-bottom:18px}
+
+/* régua com cotas */
+.regua-box{margin:6px 0 20px}
+.cota-h{display:flex;align-items:center;gap:10px;color:var(--areia);font-size:.8rem;margin-bottom:7px;padding-right:30px}
+.cota-h::before,.cota-h::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--linha) 20%,var(--linha) 80%,transparent)}
+.regua-linha{display:grid;grid-template-columns:minmax(0,1fr) 24px;gap:8px;align-items:stretch}
+.regua{width:100%;align-self:start;aspect-ratio:1340/187;border-radius:4px;overflow:hidden;background:var(--madeira-2);position:relative;
+  box-shadow:0 0 0 1px rgba(0,0,0,.6),0 10px 24px -10px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.08)}
+.regua img{width:100%;height:100%;object-fit:cover}
+.regua .vazio{display:none;position:absolute;inset:0;place-content:center;text-align:center;font-size:.8rem;color:var(--areia);background:linear-gradient(90deg,#2a2016,#1a130d)}
+.pendente .regua .vazio{display:grid}
+.pendente .regua img{display:none}
+.cota-v{writing-mode:vertical-rl;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--areia);font-size:.72rem;white-space:nowrap}
+.cota-v::before,.cota-v::after{content:"";width:1px;flex:1;background:var(--linha)}
+.esp{margin-top:8px;font-size:.8rem;color:var(--areia)}
+
+.selos{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px}
+.selos li{display:flex;gap:10px;align-items:center;font-size:.86rem;line-height:1.25;padding:10px 12px;border:1px solid var(--linha-fraca);border-radius:12px;background:rgba(255,255,255,.02)}
+.selos svg{flex:none;width:26px;height:26px;color:var(--ouro)}
+
+.acoes{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 22px;border-radius:99px;font-weight:700;font-size:.98rem;text-decoration:none;transition:transform .15s ease,filter .15s ease}
+.btn:active{transform:scale(.98)}
+.btn svg{width:20px;height:20px}
+.btn-ouro{background:linear-gradient(180deg,#efdb9d,#c9a24b 60%,#b8913a);color:#1a1307;box-shadow:0 8px 22px -8px rgba(201,162,75,.6)}
+.btn-ouro:hover{filter:brightness(1.06)}
+.btn-borda{border:1px solid var(--linha);color:var(--marfim);background:rgba(255,255,255,.03)}
+.btn-borda:hover{border-color:var(--ouro)}
+
+/* seções */
+section{padding:44px 0 6px}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.55rem,5vw,2.1rem);line-height:1.15;margin-bottom:8px;text-wrap:balance}
+.sub{color:var(--areia);max-width:56ch;margin-bottom:22px}
+
+/* ficha técnica */
+.ficha{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--linha-fraca);border:1px solid var(--linha-fraca);border-radius:var(--raio);overflow:hidden}
+.ficha>div{background:var(--madeira);padding:16px 16px 15px}
+.ficha dt{font-size:.8rem;color:var(--areia);margin-bottom:3px}
+.ficha dd{font-family:var(--serif);font-weight:600;font-size:1.55rem;line-height:1.15;color:var(--ouro-claro)}
+.ficha dd small{display:block;font-family:var(--sans);font-weight:500;font-size:.78rem;color:var(--areia);margin-top:4px;line-height:1.35}
+.ficha .largo{grid-column:1/-1}
+.pontos{display:inline-flex;gap:6px;vertical-align:middle;margin-left:4px}
+.pontos i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ouro)}
+.pontos i.on{background:var(--ouro)}
+.nota{margin-top:12px;font-size:.78rem;color:var(--areia);max-width:70ch}
+
+/* chão de réguas */
+.chao{list-style:none;display:grid;gap:3px;padding:3px;background:#050403;border-radius:8px;box-shadow:0 0 0 1px var(--linha-fraca)}
+.tabua{position:relative;display:block;width:100%;aspect-ratio:1340/187;overflow:hidden;border-radius:2px;background:var(--madeira-2);text-align:left;
+  opacity:.86;transition:opacity .25s ease,filter .25s ease,transform .25s ease}
+.tabua:hover{opacity:1}
+.tabua img{width:100%;height:100%;object-fit:cover}
+.tabua .rot{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 12px;max-width:68%;
+  background:linear-gradient(90deg,rgba(8,6,4,.78),rgba(8,6,4,.34) 62%,transparent)}
+.tabua .rot b{font-family:var(--serif);font-weight:600;font-size:clamp(.78rem,3.2vw,1rem);line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 8px #000}
+.tabua .rot span{font-size:.7rem;color:var(--ouro-claro);margin-top:2px;font-weight:600}
+.tabua .vazio-mini{position:absolute;inset:0;background:linear-gradient(90deg,#2a2016,#1a130d)}
+.tabua[aria-pressed="true"]{opacity:1;z-index:1;box-shadow:0 0 0 2px var(--ouro-claro),0 0 0 5px rgba(201,162,75,.25),0 14px 30px -8px #000}
+.tabua[aria-pressed="true"]::after{content:"Você está vendo esta";position:absolute;right:8px;top:50%;transform:translateY(-50%);background:var(--ouro-claro);color:#1a1307;font-size:.68rem;font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap}
+
+/* diferenciais */
+.dif{list-style:none;display:grid;gap:12px}
+.dif li{padding:18px;border-radius:var(--raio);border:1px solid var(--linha-fraca);background:rgba(255,255,255,.02)}
+.dif h3{font-family:var(--serif);font-size:1.15rem;font-weight:600;color:var(--ouro-claro);margin-bottom:4px}
+.dif p{color:#d9d1bf;font-size:.94rem}
+
+/* perguntas */
+details{border-bottom:1px solid var(--linha-fraca)}
+summary{list-style:none;cursor:pointer;padding:18px 34px 18px 0;font-weight:700;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:50%;width:9px;height:9px;border-right:2px solid var(--ouro);border-bottom:2px solid var(--ouro);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+details p{padding:0 0 18px;color:#d9d1bf;max-width:68ch}
+
+/* loja */
+.loja{margin-top:48px;border-top:1px solid var(--linha);background:linear-gradient(180deg,rgba(201,162,75,.07),transparent 60%);padding:40px 0 34px}
+.loja-grid{display:grid;gap:26px}
+.loja h2{margin-bottom:6px}
+.loja address{font-style:normal;color:#d9d1bf;margin:10px 0 14px}
+.horas{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:.94rem;margin-bottom:16px}
+.horas dt{color:var(--areia)}
+.prova{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.prova span{padding:7px 13px;border-radius:99px;border:1px solid var(--linha);font-size:.84rem}
+.marcas{font-size:.88rem;color:var(--areia);max-width:62ch}
+.legal{margin-top:26px;padding-top:18px;border-top:1px solid var(--linha-fraca);font-size:.74rem;color:var(--areia);max-width:90ch}
+
+/* barra fixa */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(12,10,8,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--linha)}
+.barra .wrap{display:flex;align-items:center;gap:12px}
+.barra p{flex:1;min-width:0;font-size:.8rem;line-height:1.25;color:var(--areia)}
+.barra p b{display:block;color:var(--marfim);font-family:var(--serif);font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barra .btn{min-height:46px;padding:0 18px;font-size:.92rem;flex:none}
+
+/* zoom */
+dialog{border:0;background:transparent;max-width:100vw;max-height:100vh;width:100%;height:100%;padding:0;color:var(--marfim)}
+dialog::backdrop{background:rgba(0,0,0,.92)}
+dialog .cx{display:grid;place-items:center;width:100%;height:100%;padding:18px}
+dialog img{max-height:86vh;max-width:min(94vw,780px);border-radius:10px;box-shadow:0 0 0 1px var(--linha)}
+dialog .fechar{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;width:46px;height:46px;border-radius:50%;background:rgba(12,10,8,.8);border:1px solid var(--linha);font-size:1.4rem;line-height:1}
+
+@media (min-width:760px){
+  body{padding-bottom:0}
+  .barra{display:none}
+  .destaque{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:start;padding-top:40px}
+  .foto{position:sticky;top:92px}
+  .foto-btn{aspect-ratio:3/4}
+  .selos{grid-template-columns:1fr 1fr}
+  .ficha{grid-template-columns:repeat(4,1fr)}
+  .ficha .largo{grid-column:span 2}
+  .chao{grid-template-columns:1fr 1fr}
+  .dif{grid-template-columns:repeat(4,1fr)}
+  .loja-grid{grid-template-columns:1.2fr 1fr;gap:48px}
+  .tabua .rot b{font-size:.92rem}
+}
+
+.menu-btn{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--linha);display:grid;place-content:center;gap:5px;margin-right:10px}
+.menu-btn i{display:block;width:20px;height:2px;background:var(--ouro-claro);border-radius:2px}
+.menu-fundo{position:fixed;inset:0;background:rgba(0,0,0,.62);opacity:0;pointer-events:none;transition:opacity .25s;z-index:60}
+.menu{position:fixed;top:0;bottom:0;left:0;width:min(82vw,320px);background:var(--madeira);border-right:1px solid var(--linha);transform:translateX(-102%);transition:transform .28s;z-index:61;padding:20px 18px;display:flex;flex-direction:column;gap:6px;overflow-y:auto}
+body.menu-aberto .menu{transform:none}
+body.menu-aberto .menu-fundo{opacity:1;pointer-events:auto}
+.menu-topo{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.menu-topo strong{font-family:var(--serif);font-size:1.2rem;color:var(--ouro-claro)}
+.menu-fechar{width:40px;height:40px;border-radius:10px;border:1px solid var(--linha);font-size:1.4rem;line-height:1}
+.menu a{display:block;padding:14px 14px;border-radius:12px;text-decoration:none;font-weight:600;border:1px solid var(--linha-fraca)}
+.menu a:hover{border-color:var(--ouro)}
+.menu a[aria-current="page"]{background:var(--ouro-claro);color:#1a1307;border-color:var(--ouro-claro)}
+.menu .sub{font-size:.8rem;color:var(--areia);margin:14px 4px 2px}
+
+/* animações */
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeOut{from{opacity:1}to{opacity:0}}
+@keyframes zoomIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes selo{0%{opacity:0;transform:translateY(-50%) scale(.6)}70%{transform:translateY(-50%) scale(1.08)}100%{opacity:1;transform:translateY(-50%) scale(1)}}
+@keyframes brilho{0%{box-shadow:0 0 0 2px var(--ouro-claro),0 0 0 0 rgba(236,214,148,.55)}100%{box-shadow:0 0 0 2px var(--ouro-claro),0 0 0 14px rgba(236,214,148,0)}}
+.topo{animation:fadeIn .6s ease both}
+.info,.foto{transition:opacity .17s ease,transform .17s ease}
+.info.sai{opacity:0;transform:translateY(6px)}
+.ent{animation:entra .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0ms)}
+.carga .foto{animation:entra .7s cubic-bezier(.2,.7,.2,1) both}
+.carga .info{animation:entra .7s cubic-bezier(.2,.7,.2,1) .12s both}
+.js-anim .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.js-anim .rv.vis{opacity:1;transform:none}
+.tabua:hover{transform:translateX(4px)}
+.tabua:active{transform:scale(.99)}
+.tabua[aria-pressed="true"]{transform:scale(1.012);animation:brilho .7s ease-out}
+.tabua[aria-pressed="true"]::after{animation:selo .45s cubic-bezier(.2,.8,.3,1.2) both}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn:active{transform:scale(.97)}
+details[open] p{animation:entra .35s ease both}
+dialog[open]{animation:fadeIn .25s ease}
+dialog[open]::backdrop{animation:fadeIn .25s ease}
+dialog[open] img{animation:zoomIn .32s cubic-bezier(.2,.7,.2,1)}
+dialog.fechando{animation:fadeOut .18s ease both}
+dialog.fechando::backdrop{animation:fadeOut .18s ease both}
+.menu a{opacity:0;transform:translateX(-14px);transition:opacity .3s ease,transform .3s ease,border-color .2s}
+.menu-aberto .menu a{opacity:1;transform:none;transition-delay:calc(var(--i,0)*45ms + 120ms)}
+.selos li,.dif li{transition:transform .2s ease}
+.dif li:hover{transform:translateY(-3px)}
+
+/* movimento ao rolar */
+.prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:70;background:linear-gradient(90deg,var(--ouro),var(--ouro-claro));transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+.topo .wrap{transition:height .3s ease}
+.topo .marca img{transition:width .3s ease,height .3s ease}
+.topo.mini .wrap{height:50px}
+.topo.mini .marca img{width:34px;height:34px}
+.topo{transition:box-shadow .3s ease,background .3s ease}
+.topo.mini{box-shadow:0 8px 24px -12px rgba(0,0,0,.8)}
+.foto-btn img{will-change:transform}
+.tabua img{will-change:transform;transform:scale(1.07)}
+.js-anim #chao>li.rv{transform:translateX(-46px)}
+.js-anim #chao>li.rv:nth-child(even){transform:translateX(46px)}
+.js-anim #chao>li.rv.vis{transform:none}
+.js-anim section>.wrap>h2,.js-anim section h2{opacity:0;transform:translateX(-24px);transition:opacity .7s ease .15s,transform .7s cubic-bezier(.2,.7,.2,1) .15s}
+.js-anim .vis h2{opacity:1;transform:none}
+.js-anim .rv:not(.vis) .ficha>div{opacity:0;transform:scale(.92)}
+.ficha>div{transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--k,0)*90ms + 200ms)}
+.ficha>div:nth-child(1){--k:0}.ficha>div:nth-child(2){--k:1}.ficha>div:nth-child(3){--k:2}.ficha>div:nth-child(4){--k:3}.ficha>div:nth-child(5){--k:4}.ficha>div:nth-child(6){--k:5}.ficha>div:nth-child(7){--k:6}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <button class="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+    <a class="marca" href="#" aria-label="Pisochic Decorações">
+      <img src="../assets/img/logo-pisochic.png" alt="" width="44" height="44">
+      <span>Pisochic<small>Decorações</small></span>
+    </a>
+    <img class="qs-logo arredondado" src="../assets/img/logo-durafloor.png" alt="Durafloor" height="30">
+  </div>
+</header>
+<div class="menu-fundo" id="menu-fundo"></div>
+<nav class="menu" id="menu" aria-label="Menu" aria-hidden="true">
+  <div class="menu-topo"><strong>Catálogo</strong><button class="menu-fechar" type="button" aria-label="Fechar menu">&times;</button></div>
+  <a href="../">Início</a>
+  <div class="sub">Quick-Step, laminados</div><a href="../quickstep-smart/">Quick-Step Smart</a><a href="../quickstep-premiere/">Quick-Step Premiere+</a><a href="../quickstep-eligna/">Quick-Step Eligna Wide</a><a href="../quickstep-vision/">Quick-Step Vision</a><a href="../quickstep-nesto/">Quick-Step Nesto</a><a href="../quickstep-impressive/">Quick-Step Impressive</a><a href="../floorest-fit/">Floorest Fit</a>
+  <div class="sub">Durafloor, laminados</div><a href="../durafloor-studio/" aria-current="page">Durafloor Studio</a><a href="../durafloor-unique/">Durafloor Unique</a><a href="../durafloor-nature/">Durafloor Nature</a><a href="../durafloor-new-way/">Durafloor New Way</a>
+  <div class="sub">Durafloor, vinílicos</div><a href="../durafloor-urban/">Durafloor Urban</a><a href="../durafloor-city/">Durafloor City</a><a href="../durafloor-nativa/">Durafloor Nativa</a>
+</nav>
+<script>
+(function(){var b=document.body,bt=document.querySelector('.menu-btn'),m=document.getElementById('menu');
+function set(o){b.classList.toggle('menu-aberto',o);bt.setAttribute('aria-expanded',o);m.setAttribute('aria-hidden',!o)}
+bt.addEventListener('click',function(){set(true)});
+document.getElementById('menu-fundo').addEventListener('click',function(){set(false)});
+m.querySelector('.menu-fechar').addEventListener('click',function(){set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();
+</script>
+
+<main>
+  <div class="wrap">
+    <article class="destaque" id="destaque" aria-live="polite">
+      <div class="foto">
+        <button class="foto-btn" id="foto-btn" type="button" aria-label="Ampliar a foto da amostra">
+          <img id="amostra" alt="" width="960" height="1280">
+          <div class="sem-foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Foto da amostra em breve.<br>Veja a ficha técnica abaixo.</span></div>
+          <span class="zoom-dica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M11 8.5v5M8.5 11h5"/></svg>Ampliar</span>
+        </button>
+      </div>
+
+      <div class="info">
+        <p class="linha-nome">Laminado Durafloor, linha Studio</p>
+        <h1 id="nome">Carregando…</h1>
+        <p class="codigo" id="codigo"></p>
+
+        <div class="regua-box">
+          <div class="cota-h">1340 mm de comprimento</div>
+          <div class="regua-linha">
+            <div class="regua"><img id="regua" alt="" width="1800" height="251"><div class="vazio">Régua em breve</div></div>
+            <div class="cota-v" id="cota-a">187 mm</div>
+          </div>
+          <p class="esp">Espessura de 8 mm. Medidas da régua: 1340 × <span id="esp-a">187</span> mm.</p>
+        </div>
+
+        <ul class="selos">
+          <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="16" cy="16" r="12"/><path d="M9 17c3-6 11-6 14 0M11 21c2.5-4 7.5-4 10 0M14 13.5c1-1.4 3-1.4 4 0"/></svg>Aparência natural de madeira</li>
+          <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="12"/><path d="M9 18h6v-3h8M17 21h6"/></svg>Instalação fácil com encaixe Super Click</li>
+          <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="12"/><path d="M16 8c3 4 5 6.500 5 9a5 5 0 0 1-10 0c0-2.500 2-5 5-9z"/></svg>72 horas de resistência à água</li>
+          <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="12"/><path d="M16 8l6 2.500v5c0 4-2.500 6.500-6 8-3.500-1.500-6-4-6-8v-5z"/></svg>Alta resistência ao desgaste (AC4)</li>
+        </ul>
+
+        <div class="acoes">
+          <a class="btn btn-ouro" id="wa-topo" href="#" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm5.200 14c-.2.600-1.300 1.200-1.800 1.200-.5.100-1 .2-3.300-.7a11.600 11.600 0 0 1-4.800-4.200c-.4-.5-1.200-1.600-1.200-3 0-1.300.7-2 1-2.300.200-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.300 0 .5l-.4.600c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.8-1c.2-.3.400-.2.600-.1l2 1c.3.100.5.200.5.300.1.200.1.800-.1 1.400z"/></svg>
+            Pedir orçamento deste piso
+          </a>
+          
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="wrap">
+    <section id="ficha-sec" aria-labelledby="t-ficha">
+      <h2 id="t-ficha">Ficha técnica</h2>
+      <p class="sub">Informações conforme o catálogo e as etiquetas da Durafloor.</p>
+      <dl class="ficha" id="ficha"></dl>
+      <p class="nota">* Áreas molháveis são ambientes sem ralo, com contato eventual com água, como cozinhas e lavabos. As cores podem variar entre réguas e entre a foto e o piso instalado.</p>
+    </section>
+
+    <section id="todas" aria-labelledby="t-todas">
+      <h2 id="t-todas">Todas as réguas da linha Studio</h2>
+      <p class="sub">Toque em uma régua para ver os detalhes dela. A que você escolheu fica em destaque.</p>
+      <ul class="chao" id="chao"></ul>
+    </section>
+
+    <section id="por-que" aria-labelledby="t-porque">
+      <h2 id="t-porque">O que está por trás da Studio</h2>
+      <p class="sub">Piso laminado da Durafloor, com encaixe Super Click.</p>
+      <ul class="dif">
+        <li><h3>Encaixe Super Click</h3><p>Sistema de encaixe que facilita a instalação e a manutenção do piso.</p></li>
+        <li><h3>Tecnologia Aquaforte</h3><p>São 72 horas de resistência à água. A linha é indicada para áreas secas e molháveis.</p></li>
+        <li><h3>Proteção Protekto Plus</h3><p>Proteção antibacteriana e antiviral na superfície, segundo o fabricante.</p></li>
+        <li><h3>Tons de madeira</h3><p>A linha Studio reúne aqui três carvalhos, de um tom médio a madeiras mais quentes, com vinco marcando cada régua.</p></li>
+      </ul>
+    </section>
+
+    <section id="duvidas" aria-labelledby="t-duvidas">
+      <h2 id="t-duvidas">Dúvidas comuns</h2>
+      <div style="margin-top:14px">
+        <details><summary>Posso instalar na cozinha ou no banheiro?</summary>
+          <p>A Studio é indicada para áreas secas e também para áreas molháveis, que são ambientes sem ralo e com contato eventual com água, como cozinhas e lavabos. A garantia nessas áreas é de 15 anos. Não é indicada para ambientes com ralo, como a área do chuveiro.</p></details>
+        <details><summary>Aguenta bastante movimento?</summary>
+          <p>Sim. A classe AC4 é indicada para uso residencial intenso ou comercial moderado.</p></details>
+        <details><summary>Tem rodapé que combina com o piso?</summary>
+          <p>Sim. O número do rodapé que combina com cada cor está na ficha técnica. O rodapé nº 1, branco, pode ser usado com todos os laminados Durafloor. Pergunte à nossa equipe sobre a disponibilidade.</p></details>
+        <details><summary>Posso ver o piso pessoalmente?</summary>
+          <p>Sim. As amostras estão no showroom da Pisochic, em Osasco.</p></details>
+      </div>
+    </section>
+  </div>
+
+  <section class="loja" id="loja" aria-labelledby="t-loja">
+    <div class="wrap loja-grid">
+      <div>
+        <h2 id="t-loja">Venha ver de perto na Pisochic</h2>
+        <p class="sub" style="margin-bottom:0">No showroom você toca nas amostras, compara os tons com a luz do seu ambiente e fecha o orçamento com quem entende de piso.</p>
+        <address>Av. Hildebrando de Lima, 1462, Km 18<br>Osasco, SP</address>
+        <dl class="horas">
+          <dt>Segunda a sexta</dt><dd>8h às 18h</dd>
+          <dt>Sábado</dt><dd>9h às 16h</dd>
+        </dl>
+        <div class="acoes">
+          <a class="btn btn-ouro" id="wa-loja" href="#" target="_blank" rel="noopener">Falar no WhatsApp</a>
+          <a class="btn btn-borda" href="https://www.google.com/maps/search/?api=1&query=Av.+Hildebrando+de+Lima,+1462,+Osasco,+SP" target="_blank" rel="noopener">Como chegar</a>
+        </div>
+      </div>
+      <div>
+        <div class="prova">
+          <span>Mais de 20 anos no mercado</span>
+          <span>Nota 4,8 no Google</span>
+          <span>Mais de 190 avaliações</span>
+        </div>
+        <p class="marcas">Além da Durafloor, trabalhamos com Quick-Step, Eucafloor, Tarkett, Biancogres, Kapazi, Singular.floor e Ecomex. Também temos papéis de parede, persianas, rodapés e painéis ripados, com produtos direto da fábrica.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="legal">Informações técnicas conforme o catálogo e as etiquetas da Durafloor. As imagens são ilustrativas e podem diferir do produto real. A disponibilidade e as características dos produtos podem mudar sem aviso prévio. Durafloor é marca de seus respectivos proprietários.</p>
+    </div>
+  </section>
+</main>
+
+<div class="barra" id="barra">
+  <div class="wrap">
+    <p><b id="barra-nome">Durafloor Studio</b><span id="barra-cod"></span></p>
+    <a class="btn btn-ouro" id="wa-barra" href="#" target="_blank" rel="noopener">Pedir orçamento</a>
+  </div>
+</div>
+
+<dialog id="lb" aria-label="Foto ampliada">
+  <div class="cx"><img id="lb-img" alt=""><button class="fechar" type="button" aria-label="Fechar" id="lb-x">×</button></div>
+</dialog>
+
+<script>
+(function(){
+  var WA = "5511941053456";
+  var OFICIAL = "";
+
+  /* tex: 1 (suave) a 4 (marcante); poro: poro sincronizado; foto: false = foto ainda não enviada */
+  var PISOS = [{"c": "carvalho-hanover", "n": "Carvalho Hanover", "t": "Durafloor Studio", "tex": 0, "poro": false, "foto": true, "slug": "", "r": 13}, {"c": "carvalho-malta", "n": "Carvalho Malta", "t": "Durafloor Studio", "tex": 0, "poro": false, "foto": true, "slug": "", "r": 32}, {"c": "carvalho-belize", "n": "Carvalho Belize", "t": "Durafloor Studio", "tex": 0, "poro": false, "foto": true, "slug": "", "r": 23}];
+  var SIGLA = "", HASH = "", LINHA = "Studio", NH = 126;
+
+  var $ = function(id){return document.getElementById(id)};
+  var atual = null;
+
+  function wa(texto){ return "https://wa.me/"+WA+"?text="+encodeURIComponent(texto); }
+  function cod(p){ return p.t || SIGLA+" "+p.c; }
+  function achar(h){
+    var alvo = decodeURIComponent(String(h||"").replace("#","")).toLowerCase();
+    for(var j=0;j<PISOS.length;j++){ if((HASH+PISOS[j].c).toLowerCase()===alvo || PISOS[j].c===alvo) return PISOS[j]; }
+    var m = String(h||"").match(/(\d{3,4})/); if(!m) return null;
+    var num = parseInt(m[1],10);
+    for(var i=0;i<PISOS.length;i++){ if(parseInt(PISOS[i].c,10)===num) return PISOS[i]; }
+    return null;
+  }
+  function pontos(n){
+    var s=""; for(var i=1;i<=4;i++){ s+='<i class="'+(i<=n?"on":"")+'"></i>'; }
+    return '<span class="pontos" aria-hidden="true">'+s+'</span>';
+  }
+
+  function montarFicha(p){
+    var h = "";
+    h += '<div><dt>Resistência à água</dt><dd>72 h<small>Tecnologia Aquaforte.</small></dd></div>';
+    h += '<div><dt>Garantia residencial</dt><dd>25 anos</dd></div>';
+    h += '<div><dt>Garantia comercial</dt><dd>5 anos</dd></div>';
+    h += '<div><dt>Áreas molháveis*</dt><dd>15 anos</dd></div>';
+    h += '<div><dt>Na caixa</dt><dd>2,25 m²<small>9 réguas por caixa</small></dd></div>';
+    h += '<div><dt>Classe de abrasão</dt><dd>AC4<small>Residencial intenso ou comercial moderado.</small></dd></div>';
+    h += '<div><dt>Borda</dt><dd>Com vinco<small>Acabamento marcante.</small></dd></div>';
+    h += '<div><dt>Rodapé que combina</dt><dd>Nº '+p.r+'<small>Numeração do catálogo Durafloor.</small></dd></div>';
+    h += '<div class="largo"><dt>Instalação</dt><dd>Super Click<small>Encaixe click, com facilidade na instalação ou manutenção.</small></dd></div>';
+    h += '<div class="largo"><dt>Medidas da régua</dt><dd>1340 × 187 × 8 mm</dd></div>';
+
+    if(p.tex>0){
+      h += '<div class="largo"><dt>Textura</dt><dd>'+(p.tex<=1?"Suave":(p.tex==2?"Média":"Marcante"))+pontos(p.tex)+'<small>'+(p.poro?"Poro sincronizado: a textura acompanha o desenho da madeira.":"")+'</small></dd></div>';
+    }
+
+    $("ficha").innerHTML = h;
+  }
+
+  function montarChao(){
+    var h = "";
+    PISOS.forEach(function(p){
+      h += '<li><button class="tabua" type="button" data-c="'+p.c+'" aria-pressed="false" aria-label="'+p.n+', '+cod(p)+'">';
+      h += p.foto ? '<img src="assets/img/regua-'+p.c+'-sm.jpg" alt="" loading="lazy" width="900" height="'+NH+'">' : '<div class="vazio-mini"></div>';
+      h += '<span class="rot"><b>'+p.n+'</b><span>'+cod(p)+'</span></span></button></li>';
+    });
+    $("chao").innerHTML = h;
+    $("chao").addEventListener("click", function(e){
+      var b = e.target.closest(".tabua"); if(!b) return;
+      escolher(achar(b.getAttribute("data-c")), true);
+    });
+  }
+
+  function aplicarImagens(p){
+    var box = $("destaque");
+    box.classList.toggle("pendente", !p.foto);
+    var btn = $("foto-btn");
+    if(p.foto){
+      btn.classList.add("troca");
+      var img = new Image();
+      img.onload = function(){
+        $("amostra").src = img.src; $("amostra").alt = "Amostra do piso "+p.n+" ("+cod(p)+")";
+        btn.classList.remove("troca");
+      };
+      img.src = "assets/img/amostra-"+p.c+".jpg";
+      $("regua").src = "assets/img/regua-"+p.c+".jpg";
+      $("regua").alt = "Régua inteira do piso "+p.n;
+    }
+  }
+
+  function escolher(p, rolar){
+    if(!p) p = PISOS[0];
+    var antes = atual; atual = p;
+    document.querySelectorAll(".tabua").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-c")===p.c ? "true":"false");
+    });
+    clearTimeout(tmr);
+    if(ANIM && antes && antes!==p){
+      var inf = document.querySelector(".info"); inf.classList.add("sai");
+      tmr = setTimeout(function(){ aplicar(p, rolar); inf.classList.remove("sai"); animaTroca(); }, 170);
+      if(rolar){ rolarAte(); }
+    } else { aplicar(p, rolar); if(rolar) rolarAte(); }
+  }
+  function rolarAte(){
+    var top = $("destaque").getBoundingClientRect().top + window.scrollY - 76;
+    window.scrollTo({top:top, behavior: ANIM ? "smooth":"auto"});
+  }
+  function aplicar(p, rolar){
+    $("nome").textContent = p.n;
+    $("codigo").textContent = cod(p);
+    $("cota-a").textContent = (p.a||187)+" mm"; $("esp-a").textContent = (p.a||187);
+    document.title = p.n+(p.t?"":" ("+cod(p)+")")+", Durafloor "+LINHA+" | Pisochic";
+    aplicarImagens(p);
+    montarFicha(p);
+    if($("site-oficial")) $("site-oficial").href = OFICIAL + p.slug;
+    $("barra-nome").textContent = p.n;
+    $("barra-cod").textContent = cod(p);
+    document.querySelectorAll(".tabua").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-c")===p.c ? "true":"false");
+    });
+    var msg = "Olá! Vi o piso Durafloor "+LINHA+" "+p.n+(p.t?"":" ("+cod(p)+")")+" no QR code da Pisochic e gostaria de um orçamento.";
+    ["wa-topo","wa-barra"].forEach(function(id){ $(id).href = wa(msg); });
+    $("wa-loja").href = wa("Olá! Gostaria de falar com a Pisochic sobre pisos.");
+    try{ history.replaceState(null,"","#"+HASH+p.c); }catch(e){}
+  }
+
+  /* zoom da foto */
+  var lb = $("lb");
+  $("foto-btn").addEventListener("click", function(){
+    if(!atual || !atual.foto) return;
+    $("lb-img").src = "assets/img/amostra-"+atual.c+".jpg"; $("lb-img").alt = $("amostra").alt;
+    if(lb.showModal) lb.showModal(); else lb.setAttribute("open","");
+  });
+  function fechaLb(){ if(!lb.close){ lb.removeAttribute("open"); return; } if(!ANIM){ lb.close(); return; } lb.classList.add("fechando"); setTimeout(function(){ lb.close(); lb.classList.remove("fechando"); },180); }
+  $("lb-x").addEventListener("click", fechaLb);
+  lb.addEventListener("click", function(e){ if(e.target===lb || e.target.classList.contains("cx")) lb.close(); });
+
+  window.addEventListener("hashchange", function(){ var p = achar(location.hash); if(p && p!==atual) escolher(p,false); });
+
+
+  /* animações */
+  var ANIM = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var primeira = true, tmr = null;
+  function reanima(el, d){ if(!el) return; el.classList.remove("ent"); void el.offsetWidth; el.style.setProperty("--d",(d||0)+"ms"); el.classList.add("ent"); }
+  function animaTroca(){
+    if(!ANIM) return;
+    reanima($("nome"),0); reanima($("codigo"),60); reanima(document.querySelector(".regua-box"),110);
+    reanima($("barra-nome"),0);
+    document.querySelectorAll("#ficha>div").forEach(function(d,i){ reanima(d, 160+i*70); });
+  }
+  (function(){
+    if(!ANIM) return;
+    document.documentElement.classList.add("js-anim");
+    document.body.classList.add("carga");
+    document.querySelectorAll(".menu a").forEach(function(a,i){ a.style.setProperty("--i",i); });
+    if(!("IntersectionObserver" in window)){ document.documentElement.classList.remove("js-anim"); return; }
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("vis"); io.unobserve(e.target); } }); },{threshold:.08,rootMargin:"0px 0px -6% 0px"});
+    window.__io = io;
+    var alvos = document.querySelectorAll("main section, main .dif li, footer, .lojas, .bloco");
+    alvos.forEach(function(el){ if(el.closest("#destaque")) return; el.classList.add("rv"); io.observe(el); });
+    document.querySelectorAll(".dif li").forEach(function(li,i){ li.style.setProperty("--d",(i*90)+"ms"); });
+  })();
+
+  /* movimento ligado à rolagem */
+  (function(){
+    if(!ANIM) return;
+    var barra = document.createElement("div"); barra.className="prog"; barra.setAttribute("aria-hidden","true"); document.body.appendChild(barra);
+    var topo = document.querySelector(".topo"), fotoImg = $("amostra"), pend = false;
+    function frame(){
+      pend = false;
+      var y = window.scrollY, H = document.documentElement.scrollHeight - window.innerHeight, vh = window.innerHeight;
+      barra.style.transform = "scaleX("+(H>0?Math.min(1,y/H):0)+")";
+      topo.classList.toggle("mini", y>60);
+      if(y < vh*1.4 && fotoImg){ fotoImg.style.transform = "translate3d(0,"+(y*0.10).toFixed(1)+"px,0) scale("+(1.08+Math.min(y,600)/6000).toFixed(3)+")"; }
+      var imgs = document.querySelectorAll(".tabua img");
+      for(var i=0;i<imgs.length;i++){
+        var r = imgs[i].parentNode.getBoundingClientRect();
+        if(r.bottom<-50 || r.top>vh+50) continue;
+        var d = ((r.top + r.height/2) - vh/2) / vh;
+        imgs[i].style.transform = "translate3d("+(d*-26).toFixed(1)+"px,0,0) scale(1.07)";
+      }
+    }
+    function pede(){ if(!pend){ pend = true; requestAnimationFrame(frame); } }
+    window.addEventListener("scroll", pede, {passive:true});
+    window.addEventListener("resize", pede);
+    frame();
+  })();
+
+  montarChao();
+  if(window.__io){ document.querySelectorAll("#chao>li").forEach(function(li,i){ li.classList.add("rv"); li.style.setProperty("--d",(i*70)+"ms"); window.__io.observe(li); }); }
+  escolher(achar(location.hash) || PISOS[0], false);
+  window.dispatchEvent(new Event("scroll"));
+})();
+</script>
+</body>
+</html>
