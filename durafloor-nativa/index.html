@@ -331,9 +331,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
   <div class="wrap">
     <section id="ficha-sec" aria-labelledby="t-ficha">
       <h2 id="t-ficha">Ficha técnica</h2>
-      <p class="sub">Informações conforme as etiquetas da Durafloor.</p>
+      <p class="sub">Informações conforme as etiquetas e o catálogo da Durafloor.</p>
       <dl class="ficha" id="ficha"></dl>
-      <p class="nota">As cores podem variar entre réguas e entre a foto e o piso instalado.</p>
+      <p class="nota">A garantia da Durafloor não cobre a instalação em banheiros, cozinhas, áreas externas e ambientes com umidade excessiva. As cores podem variar entre réguas e entre a foto e o piso instalado.</p>
     </section>
 
     <section id="todas" aria-labelledby="t-todas">
@@ -356,10 +356,10 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
     <section id="duvidas" aria-labelledby="t-duvidas">
       <h2 id="t-duvidas">Dúvidas comuns</h2>
       <div style="margin-top:14px">
-        <details><summary>Posso usar em ambientes que molham?</summary>
-          <p>A Nativa tem alta resistência à água e desempenho superior em ambientes molháveis. Fale com a nossa equipe para avaliar o seu ambiente.</p></details>
+        <details><summary>Posso instalar na cozinha ou no banheiro?</summary>
+          <p>A etiqueta destaca a alta resistência à água, mas o certificado de garantia da Durafloor não cobre a instalação em banheiros, cozinhas e ambientes com umidade excessiva. O piso resiste à umidade, mas não é à prova de água: seque logo o que derramar. Fale com a nossa equipe para avaliar o seu ambiente.</p></details>
         <details><summary>Serve para casa com cães e gatos?</summary>
-          <p>Sim. A linha tem o selo Pet lovers da Durafloor.</p></details>
+          <p>Sim. A linha tem o selo Pet lovers da Durafloor. Limpe logo os dejetos, porque manchas de urina e fezes não entram na garantia.</p></details>
         <details><summary>Como é a instalação?</summary>
           <p>O encaixe é Super Click, que facilita a instalação e a manutenção.</p></details>
         <details><summary>Posso ver o piso pessoalmente?</summary>
@@ -393,7 +393,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
       </div>
     </div>
     <div class="wrap">
-      <p class="legal">Informações técnicas conforme as etiquetas da Durafloor. As imagens são ilustrativas e podem diferir do produto real. A disponibilidade e as características dos produtos podem mudar sem aviso prévio. Durafloor é marca de seus respectivos proprietários.</p>
+      <p class="legal">Informações técnicas conforme as etiquetas, o catálogo e o certificado de garantia da Durafloor. As imagens são ilustrativas e podem diferir do produto real. A disponibilidade e as características dos produtos podem mudar sem aviso prévio. Durafloor é marca de seus respectivos proprietários.</p>
     </div>
   </section>
 </main>
@@ -442,6 +442,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
     h += '<div><dt>Instalação</dt><dd>Super Click<small>Facilidade na instalação ou manutenção.</small></dd></div>';
     h += '<div><dt>Garantia residencial</dt><dd>10 anos</dd></div>';
     h += '<div><dt>Garantia comercial</dt><dd>5 anos</dd></div>';
+    h += '<div><dt>Na caixa</dt><dd>'+(p.cx||'2,4963')+' m²</dd></div>';
+    h += '<div><dt>Réguas por caixa</dt><dd>9 réguas</dd></div>';
     h += '<div class="largo"><dt>Medidas da régua</dt><dd>1524 × '+(p.a||182)+' × 5 mm</dd></div>';
 
     if(p.tex>0){
