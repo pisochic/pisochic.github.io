@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Durafloor | Pisochic Decorações</title>
+<meta name="theme-color" content="#0c0a08">
+<link rel="icon" href="../assets/img/logo-pisochic.png" type="image/png">
+<style>
+@font-face{font-family:"Playfair Display";src:url("../assets/fonts/playfair-display-latin-wght-normal.woff2") format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Manrope";src:url("../assets/fonts/manrope-latin-wght-normal.woff2") format("woff2");font-weight:200 800;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:grid;place-items:center;padding:28px 20px;background:#0c0a08 radial-gradient(900px 480px at 50% -80px,rgba(201,162,75,.16),transparent 70%);color:#f2ead9;font-family:"Manrope",system-ui,sans-serif;text-align:center}
+main{max-width:460px}
+img{width:132px;height:132px;margin:0 auto 22px}
+h1{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:2rem;line-height:1.15;margin-bottom:10px}
+p{color:#a89f8b;margin-bottom:26px}
+a{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:99px;background:linear-gradient(180deg,#efdb9d,#c9a24b 60%,#b8913a);color:#1a1307;font-weight:700;text-decoration:none}
+.marca{display:block;width:min(100%,340px);margin:0 auto;padding:0;min-height:0;background:none;border-radius:22px;overflow:hidden;box-shadow:0 0 0 1px rgba(201,162,75,.45),0 18px 40px rgba(0,0,0,.5);transition:transform .2s}
+.marca img{display:block;width:100%;height:auto;margin:0}
+.marca:hover{transform:translateY(-2px)}
+.marca span{display:block;padding:14px 0 16px;background:#15110c;color:#e9cf85;font-family:"Playfair Display",Georgia,serif;font-size:1.5rem;font-weight:600;letter-spacing:.02em}
+.linhas{display:flex;flex-direction:column;gap:12px;align-items:center}
+.voltar{background:none;color:#a89f8b;min-height:44px;margin-top:26px;font-weight:500;padding:0 14px}
+a:focus-visible{outline:2px solid #ecd694;outline-offset:3px}
+
+@keyframes entra{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pulsa{0%,100%{box-shadow:0 0 0 1px rgba(201,162,75,.45),0 18px 40px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 1px rgba(236,214,148,.8),0 18px 46px rgba(201,162,75,.28)}}
+main>*{animation:entra .7s cubic-bezier(.2,.7,.2,1) both}
+main>*:nth-child(1){animation-delay:.05s}main>*:nth-child(2){animation-delay:.18s}main>*:nth-child(3){animation-delay:.3s}main>*:nth-child(4){animation-delay:.42s}main>*:nth-child(5){animation-delay:.54s}
+.linhas a{animation:entra .6s cubic-bezier(.2,.7,.2,1) both;transition:transform .18s ease,filter .18s ease}
+.linhas a:nth-child(1){animation-delay:.45s}.linhas a:nth-child(2){animation-delay:.52s}.linhas a:nth-child(3){animation-delay:.59s}.linhas a:nth-child(4){animation-delay:.66s}.linhas a:nth-child(5){animation-delay:.73s}.linhas a:nth-child(6){animation-delay:.8s}.linhas a:nth-child(7){animation-delay:.87s}
+.linhas a:hover{transform:translateY(-2px) scale(1.03);filter:brightness(1.08)}
+.linhas a:active,.marca:active{transform:scale(.97)}
+.marca{animation:entra .7s cubic-bezier(.2,.7,.2,1) .42s both,pulsa 3.6s ease-in-out 1.4s infinite}
+.marca img{transition:transform .5s ease}
+.marca:hover img{transform:scale(1.04)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+h2{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:1.4rem;color:#e9cf85;margin:4px 0 14px}
+.linhas+h2{margin-top:32px}
+</style>
+</head>
+<body>
+<main>
+  <img src="../assets/img/logo-durafloor-card.jpg" alt="Durafloor" style="width:240px;height:auto;border-radius:18px;margin-bottom:22px">
+  <h1>Durafloor</h1>
+  <p>Escolha a linha para ver todas as cores.</p>
+  <h2>Laminados</h2>
+  <div class="linhas">
+    <a href="../durafloor-studio/">Studio</a>
+    <a href="../durafloor-unique/">Unique</a>
+    <a href="../durafloor-nature/">Nature</a>
+    <a href="../durafloor-new-way/">New Way</a>
+  </div>
+  <h2>Vinílicos</h2>
+  <div class="linhas">
+    <a href="../durafloor-urban/">Urban</a>
+    <a href="../durafloor-city/">City</a>
+    <a href="../durafloor-nativa/">Nativa</a>
+  </div>
+  <a class="voltar" href="../">Início</a>
+</main>
+</body>
+</html>
