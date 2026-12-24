@@ -251,6 +251,7 @@ dialog.fechando::backdrop{animation:fadeOut .18s ease both}
 .js-anim .rv:not(.vis) .ficha>div{opacity:0;transform:scale(.92)}
 .ficha>div{transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--k,0)*90ms + 200ms)}
 .ficha>div:nth-child(1){--k:0}.ficha>div:nth-child(2){--k:1}.ficha>div:nth-child(3){--k:2}.ficha>div:nth-child(4){--k:3}.ficha>div:nth-child(5){--k:4}.ficha>div:nth-child(6){--k:5}.ficha>div:nth-child(7){--k:6}
+html,body{overflow-x:clip}
 </style>
 </head>
 <body>
@@ -272,6 +273,8 @@ dialog.fechando::backdrop{animation:fadeOut .18s ease both}
   <div class="sub">Quick-Step, laminados</div><a href="../quickstep-smart/">Quick-Step Smart</a><a href="../quickstep-premiere/">Quick-Step Premiere+</a><a href="../quickstep-eligna/">Quick-Step Eligna Wide</a><a href="../quickstep-vision/">Quick-Step Vision</a><a href="../quickstep-nesto/">Quick-Step Nesto</a><a href="../quickstep-impressive/">Quick-Step Impressive</a><a href="../floorest-fit/">Floorest Fit</a>
   <div class="sub">Durafloor, laminados</div><a href="../durafloor-studio/" aria-current="page">Durafloor Studio</a><a href="../durafloor-unique/">Durafloor Unique</a><a href="../durafloor-nature/">Durafloor Nature</a><a href="../durafloor-new-way/">Durafloor New Way</a>
   <div class="sub">Durafloor, vinílicos</div><a href="../durafloor-urban/">Durafloor Urban</a><a href="../durafloor-city/">Durafloor City</a><a href="../durafloor-nativa/">Durafloor Nativa</a>
+  <div class="sub">Singular.floor, laminados</div><a href="../singular-reserva-click/">Singular.floor Reserva Click</a>
+  <div class="sub">Singular.floor, vinílicos</div><a href="../singular-naturalis/">Singular.floor Naturalis</a>
 </nav>
 <script>
 (function(){var b=document.body,bt=document.querySelector('.menu-btn'),m=document.getElementById('menu');
@@ -504,7 +507,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
   function aplicar(p, rolar){
     $("nome").textContent = p.n;
     $("codigo").textContent = cod(p);
-    $("cota-a").textContent = (p.a||187)+" mm"; $("esp-a").textContent = (p.a||187);
+    $("cota-a").textContent = (p.a||"187")+" mm"; $("esp-a").textContent = (p.a||"187");
     document.title = p.n+(p.t?"":" ("+cod(p)+")")+", Durafloor "+LINHA+" | Pisochic";
     aplicarImagens(p);
     montarFicha(p);
