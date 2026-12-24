@@ -50,6 +50,7 @@ a{color:inherit}
 .marca span{font-family:var(--serif);font-size:1.05rem;font-weight:600;letter-spacing:.01em;line-height:1.1}
 .marca small{display:block;font-family:var(--sans);font-size:.7rem;font-weight:500;color:var(--areia);letter-spacing:.02em}
 .qs-logo{height:30px;width:auto;opacity:.95}
+.qs-logo.arredondado{border-radius:6px;opacity:1}
 .qs-logo.sobre-branco{background:#fff;border-radius:6px;padding:3px 7px;opacity:1}
 
 /* destaque */
@@ -268,8 +269,9 @@ dialog.fechando::backdrop{animation:fadeOut .18s ease both}
 <nav class="menu" id="menu" aria-label="Menu" aria-hidden="true">
   <div class="menu-topo"><strong>Catálogo</strong><button class="menu-fechar" type="button" aria-label="Fechar menu">&times;</button></div>
   <a href="../">Início</a>
-  <div class="sub">Linhas de laminados</div>
-  <a href="../quickstep-smart/">Quick-Step Smart</a><a href="../quickstep-premiere/">Quick-Step Premiere+</a><a href="../quickstep-eligna/" aria-current="page">Quick-Step Eligna Wide</a><a href="../quickstep-vision/">Quick-Step Vision</a><a href="../quickstep-nesto/">Quick-Step Nesto</a><a href="../quickstep-impressive/">Quick-Step Impressive</a><a href="../floorest-fit/">Floorest Fit</a>
+  <div class="sub">Quick-Step, laminados</div><a href="../quickstep-smart/">Quick-Step Smart</a><a href="../quickstep-premiere/">Quick-Step Premiere+</a><a href="../quickstep-eligna/" aria-current="page">Quick-Step Eligna Wide</a><a href="../quickstep-vision/">Quick-Step Vision</a><a href="../quickstep-nesto/">Quick-Step Nesto</a><a href="../quickstep-impressive/">Quick-Step Impressive</a><a href="../floorest-fit/">Floorest Fit</a>
+  <div class="sub">Durafloor, laminados</div><a href="../durafloor-studio/">Durafloor Studio</a><a href="../durafloor-unique/">Durafloor Unique</a><a href="../durafloor-nature/">Durafloor Nature</a><a href="../durafloor-new-way/">Durafloor New Way</a>
+  <div class="sub">Durafloor, vinílicos</div><a href="../durafloor-urban/">Durafloor Urban</a><a href="../durafloor-city/">Durafloor City</a><a href="../durafloor-nativa/">Durafloor Nativa</a>
 </nav>
 <script>
 (function(){var b=document.body,bt=document.querySelector('.menu-btn'),m=document.getElementById('menu');
@@ -300,9 +302,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
           <div class="cota-h">1380 mm de comprimento</div>
           <div class="regua-linha">
             <div class="regua"><img id="regua" alt="" width="1800" height="248"><div class="vazio">Régua em breve</div></div>
-            <div class="cota-v">190 mm</div>
+            <div class="cota-v" id="cota-a">190 mm</div>
           </div>
-          <p class="esp">Espessura de 8 mm. Esta é a régua inteira: 1380 × 190 mm.</p>
+          <p class="esp">Espessura de 8 mm. Esta é a régua inteira: 1380 × <span id="esp-a">190</span> mm.</p>
         </div>
 
         <ul class="selos">
@@ -419,7 +421,10 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
   var atual = null;
 
   function wa(texto){ return "https://wa.me/"+WA+"?text="+encodeURIComponent(texto); }
+  function cod(p){ return p.t || SIGLA+" "+p.c; }
   function achar(h){
+    var alvo = decodeURIComponent(String(h||"").replace("#","")).toLowerCase();
+    for(var j=0;j<PISOS.length;j++){ if((HASH+PISOS[j].c).toLowerCase()===alvo || PISOS[j].c===alvo) return PISOS[j]; }
     var m = String(h||"").match(/(\d{3,4})/); if(!m) return null;
     var num = parseInt(m[1],10);
     for(var i=0;i<PISOS.length;i++){ if(parseInt(PISOS[i].c,10)===num) return PISOS[i]; }
@@ -450,9 +455,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
   function montarChao(){
     var h = "";
     PISOS.forEach(function(p){
-      h += '<li><button class="tabua" type="button" data-c="'+p.c+'" aria-pressed="false" aria-label="'+p.n+', '+SIGLA+' '+p.c+'">';
+      h += '<li><button class="tabua" type="button" data-c="'+p.c+'" aria-pressed="false" aria-label="'+p.n+', '+cod(p)+'">';
       h += p.foto ? '<img src="assets/img/regua-'+p.c+'-sm.jpg" alt="" loading="lazy" width="900" height="'+NH+'">' : '<div class="vazio-mini"></div>';
-      h += '<span class="rot"><b>'+p.n+'</b><span>'+SIGLA+' '+p.c+'</span></span></button></li>';
+      h += '<span class="rot"><b>'+p.n+'</b><span>'+cod(p)+'</span></span></button></li>';
     });
     $("chao").innerHTML = h;
     $("chao").addEventListener("click", function(e){
@@ -469,7 +474,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
       btn.classList.add("troca");
       var img = new Image();
       img.onload = function(){
-        $("amostra").src = img.src; $("amostra").alt = "Amostra do piso "+p.n+" ("+SIGLA+" "+p.c+")";
+        $("amostra").src = img.src; $("amostra").alt = "Amostra do piso "+p.n+" ("+cod(p)+")";
         btn.classList.remove("troca");
       };
       img.src = "assets/img/amostra-"+p.c+".jpg";
@@ -497,17 +502,18 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
   }
   function aplicar(p, rolar){
     $("nome").textContent = p.n;
-    $("codigo").textContent = SIGLA+" "+p.c;
-    document.title = p.n+" ("+SIGLA+" "+p.c+"), Quick-Step "+LINHA+" | Pisochic";
+    $("codigo").textContent = cod(p);
+    $("cota-a").textContent = (p.a||190)+" mm"; $("esp-a").textContent = (p.a||190);
+    document.title = p.n+(p.t?"":" ("+cod(p)+")")+", Quick-Step "+LINHA+" | Pisochic";
     aplicarImagens(p);
     montarFicha(p);
     if($("site-oficial")) $("site-oficial").href = OFICIAL + p.slug;
     $("barra-nome").textContent = p.n;
-    $("barra-cod").textContent = SIGLA+" "+p.c;
+    $("barra-cod").textContent = cod(p);
     document.querySelectorAll(".tabua").forEach(function(b){
       b.setAttribute("aria-pressed", b.getAttribute("data-c")===p.c ? "true":"false");
     });
-    var msg = "Olá! Vi o piso Quick-Step "+LINHA+" "+p.n+" ("+SIGLA+" "+p.c+") no QR code da Pisochic e gostaria de um orçamento.";
+    var msg = "Olá! Vi o piso Quick-Step "+LINHA+" "+p.n+(p.t?"":" ("+cod(p)+")")+" no QR code da Pisochic e gostaria de um orçamento.";
     ["wa-topo","wa-barra"].forEach(function(id){ $(id).href = wa(msg); });
     $("wa-loja").href = wa("Olá! Gostaria de falar com a Pisochic sobre pisos.");
     try{ history.replaceState(null,"","#"+HASH+p.c); }catch(e){}
